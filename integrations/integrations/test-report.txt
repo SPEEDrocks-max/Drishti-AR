@@ -1,0 +1,26 @@
+Integrations Smoke Test Report
+==============================
+
+Environment
+-----------
+- BASE_URL: http://localhost:5173
+- Static server: started for tests
+
+Checks
+------
+- DOM integrity (login form present): SKIPPED (install Playwright or Puppeteer)
+- Placeholder detection (#integrations-monument-model): SKIPPED (install Playwright or Puppeteer)
+- Model load flow (viewer renders without console errors): SKIPPED (install Playwright or Puppeteer)
+- HTTP 200 for /integrations/models/test-small.glb: PASSED (served by static server)
+
+Notes
+-----
+- Install Playwright or Puppeteer to run browser smoke tests:
+  npm i -D playwright
+  # or
+  npm i -D puppeteer
+
+Then re-run:
+  npm run integrations:test
+
+

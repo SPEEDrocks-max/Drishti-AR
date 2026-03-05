@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Model</title>
+</head>
+<body>
+    <h1>Register Model in Database</h1>
+    
+    <div>
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email" value="admin@heritage.com">
+            <input type="password" id="password" placeholder="Password" value="password123">
+            <button type="submit">Login</button>
+        </form>
+        <div id="loginResult"></div>
+    </div>
+
+    <div>
+        <h2>Register Model</h2>
+        <form id="registerModelForm">
+            <input type="text" id="title" placeholder="Model Title" value="Testing Model">
+            <input type="text" id="description" placeholder="Description" value="3D model for testing">
+            <input type="text" id="filePath" placeholder="File Path" value="/models/testing (2).glb">
+            <button type="submit">Register Model</button>
+        </form>
+        <div id="registerResult"></div>
+    </div>
+
+    <div>
+        <h2>List Models</h2>
+        <button id="listModels">List All Models</button>
+        <div id="modelsList"></div>
+    </div>
+
+    <script>
+        let token = '';
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    token = data.token;
+                    document.getElementById('loginResult').innerHTML = 
+                        `<p style="color: green">Login successful! Token: ${token.substring(0, 20)}...</p>`;
+                } else {
+                    document.getElementById('loginResult').innerHTML = 
+                        `<p style="color: red">Login failed: ${data.message}</p>`;
+                }
+            } catch (error) {
+                document.getElementById('loginResult').innerHTML = 
+                    `<p style="color: red">Error: ${error.message}</p>`;
+            }
+        });
+
+        document.getElementById('registerModelForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+            const filePath = document.getElementById('filePath').value;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/models', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ title, description, filePath })
+                });
+
+                const data = await response.json();
+                document.getElementById('registerResult').innerHTML = 
+                    `<p style="color: ${response.ok ? 'green' : 'red'}">${JSON.stringify(data, null, 2)}</p>`;
+            } catch (error) {
+                document.getElementById('registerResult').innerHTML = 
+                    `<p style="color: red">Error: ${error.message}</p>`;
+            }
+        });
+
+        document.getElementById('listModels').addEventListener('click', async () => {
+            try {
+                const response = await fetch('http://localhost:5000/api/models', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                document.getElementById('modelsList').innerHTML = 
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('modelsList').innerHTML = 
+                    `<p style="color: red">Error: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

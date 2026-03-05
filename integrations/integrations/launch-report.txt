@@ -1,0 +1,34 @@
+﻿Backend
+- Status: Running
+- Health: OK (http://localhost:5000/health  {  status: ok })
+- Env used: SQLite dev (.env in sih(backend))
+
+Frontend
+- Status: Not started by script
+- Start one of:
+  - heritage-monuments-ar  npm install && npm run dev (default http://localhost:5173)
+  - Konark Proto/HeritageAR  npm install && npm run dev (default http://localhost:5173)
+- Expected site URL: http://localhost:3000 or http://localhost:5173 depending on tool
+
+Integrations
+- Bootstrap import required in root bundle:
+  import './integrations/init-integrations.js'
+- Placeholder present on page:
+  <div id=integrations-monument-model data-model-slug=konark-sun-temple></div>
+- Viewer: Will mount and auto-scale. AR/WebXR detected; fallback to 3D if not supported.
+- Model source: Resolved via GET /api/integrations/models  file_path
+
+Checks
+- Backend health: PASS
+- Frontend reachable: PENDING (start frontend)
+- Viewer render: PENDING (requires running frontend)
+- AR fallback: PENDING (device/desktop dependent)
+
+Notes / Fixes Applied
+- Switched backend to SQLite for dev to avoid Postgres connection errors (.env created).
+- Static test server available at http://localhost:5173 via integrations/tests/static-server.js
+
+Next Steps
+1) Start frontend in your chosen folder (see Frontend section).
+2) Ensure the one-line import is included and the placeholder div is present where you want the model.
+3) Open the site, confirm the Konark model renders smoothly; AR enabled if supported.

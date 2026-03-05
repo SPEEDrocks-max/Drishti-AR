@@ -9,7 +9,7 @@ import About from './Components/About'
 import Experience_It from './Components/Experience_It'
 import Contact from './Components/Contact'
 import DataControls from './Components/DataControls'
-import CachePreloader from './components/CachePreloader'
+import CachePreloader from './Components/CachePreloader'
 import { preloadCriticalVideos } from './utils/videoPreloader'
 import { initModelCache } from './utils/modelCache'
 const Home = () => {
